@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Created-By: Gradle 8.11.1
+Build-JVM: 17.0.17 (Amazon.com Inc. 17.0.17+10-LTS)
+Version: 1.0-SNAPSHOT
+Build-Plugin: Gradle IntelliJ Plugin
+Build-Plugin-Version: 1.17.4
+Build-OS: Mac OS X 26.5.1 aarch64
+Build-SDK: IC-2024.1.7
+
