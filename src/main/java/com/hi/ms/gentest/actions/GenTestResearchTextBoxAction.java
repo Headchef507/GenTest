@@ -55,7 +55,7 @@ public class GenTestResearchTextBoxAction extends AnAction {
 
     //REF https://www.baeldung.com/reading-file-in-java
     public List<String>findFile() throws IOException { //WORKED
-        Path path = Paths.get("/Users/arnar.thor.sigurdsson/Documents/MS_Thesis_work/plugin_dev/GenTest/src/main/resources/LLMNameList");
+        Path path = Paths.get("/Users/arnar.thor.sigurdsson/Documents/MS_Thesis_work/GitHub/GenTest/src/main/resources/LLMNameList");
 
         BufferedReader reader = Files.newBufferedReader(path);
         List<String> lines = reader.lines().toList();
