@@ -9,11 +9,11 @@ import com.intellij.openapi.ui.Messages;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.BufferedReader;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class GenTestResearchTextBoxAction extends AnAction {
 
@@ -21,22 +21,16 @@ public class GenTestResearchTextBoxAction extends AnAction {
     public void actionPerformed(@NotNull AnActionEvent e) {
         List<String> contents;
 
-        try {
-            contents = findFile();
-        } catch (IOException ex) {
-            throw new RuntimeException(ex);
-        }
+        contents = findFile();
 
         while(true) {
             String prompt = new LLMActionUtils().getPrompt(e);
 
             if (prompt == null)
                 break;
-            //StringBuilder replyBuilder = new StringBuilder();
             String reply = "";
             for(String model : contents) {
                 System.out.println("\nCurrent model: "  + model);
-                //replyBuilder.append("\"").append(LLMService.beginChatWithChatMemory(prompt, model, "http://localhost:11434"));
                 reply = LLMService.beginChatWithChatMemory(prompt, model, "http://localhost:11434");
                 if(reply != null && !reply.isEmpty()) {
                     new PsiWriteFileToDirectory().writeFileToDirectory(e, model, reply);
@@ -44,7 +38,6 @@ public class GenTestResearchTextBoxAction extends AnAction {
                 else
                     System.out.println("NO REPLY");
             }
-            //reply = replyBuilder.toString();
 
             Messages.showInfoMessage(reply, "GenTest");
         }
@@ -53,12 +46,16 @@ public class GenTestResearchTextBoxAction extends AnAction {
 
     }
 
-    //REF https://www.baeldung.com/reading-file-in-java
-    public List<String>findFile() throws IOException { //WORKED
-        Path path = Paths.get("/Users/arnar.thor.sigurdsson/Documents/MS_Thesis_work/GitHub/GenTest/src/main/resources/LLMNameList");
+    public List<String>findFile(){
+        InputStream is = GenTestResearchTextBoxAction.class.getClassLoader().getResourceAsStream("LLMNameList");
 
-        BufferedReader reader = Files.newBufferedReader(path);
-        List<String> lines = reader.lines().toList();
+        if (is == null) {
+            throw new IllegalArgumentException("File not found in resources!");
+        }
+
+        List<String> lines = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))
+                .lines()
+                .collect(Collectors.toList());
 
         return lines;
     }
