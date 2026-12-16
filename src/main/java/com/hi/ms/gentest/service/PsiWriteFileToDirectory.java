@@ -16,18 +16,13 @@ import java.util.List;
 public class PsiWriteFileToDirectory {
 
     public void writeFileToDirectory(AnActionEvent e, String fileNameSuffix, String reply){
-        //ALT: https://intellij-support.jetbrains.com/hc/en-us/community/posts/10816536580754-How-to-save-a-PsiFile-to-project
-        //START https://stackoverflow.com/questions/53981070/how-to-create-a-file-from-an-action-event-for-an-intellij-plugin
         final PsiFileFactory factory = PsiFileFactory.getInstance(e.getProject());
 
         String currentFileText = e.getData(LangDataKeys.EDITOR).getDocument().getText();
 
 
-        //https://plugins.jetbrains.com/docs/intellij/psi-files.html#what-can-i-do-with-a-psi-file
         PsiFile psiFile = e.getData(CommonDataKeys.PSI_FILE);
         PsiDirectory psiDirectory = findDirectory(psiFile);
-
-        //https://plugins.jetbrains.com/docs/intellij/threading-model.html#-pbxdti_214
 
         String name = psiFile.getName().replace(".java", "");
 
@@ -42,7 +37,6 @@ public class PsiWriteFileToDirectory {
             try {
                 PsiFile newPsiFile = !fileText.contains("FAILED REPLY FROM LLM") ? factory.createFileFromText(fileName + fileContentType, fileText) : factory.createFileFromText(fileName + failedFileContentType, fileText);
 
-                //https://plugins.jetbrains.com/docs/intellij/psi-files.html#how-long-do-psi-files-persist
                 psiDirectory.add(newPsiFile);
             }
            catch (IncorrectOperationException exception) {
@@ -81,7 +75,6 @@ public class PsiWriteFileToDirectory {
 
         Collections.reverse(pathOfDirectory);
         for(String path : pathOfDirectory){
-            //TODO need to test if subdirectories were successfully created
             PsiDirectory temp = result.findSubdirectory(path);
             if (temp == null) {
                 result = currDirectory.createSubdirectory(path);

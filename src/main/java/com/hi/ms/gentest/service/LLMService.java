@@ -71,8 +71,6 @@ public class LLMService {
                     logger.warning(e.getMessage());
                     return null;
                 }
-//            return futureResponse.toString();
-//            question = console.readLine("\n\nPlease enter your question - 'exit' to quit: ");
             }
             else return null;
         }

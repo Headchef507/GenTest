@@ -29,18 +29,7 @@
     </extensions>
 
     <actions>
-        <action id="textbox0" class="com.hi.ms.gentest.actions.Codegeex4TextBoxAction" text="GenTest:codegeex">
-            <add-to-group group-id="ToolsMenu" anchor="first"></add-to-group>
-        </action>
-        <action id="textbox1" class="com.hi.ms.gentest.actions.CodeGemma7bTextBoxAction" text="GenTest:codegemma:7b">
-            <add-to-group group-id="ToolsMenu" anchor="first"></add-to-group>
-        </action>
-
-        <action id="textbox2" class="com.hi.ms.gentest.actions.CodeLlama13bTextBoxAction" text="GenTest:codellama:13b">
-            <add-to-group group-id="ToolsMenu" anchor="first"></add-to-group>
-        </action>
-
-        <action id="textbox3" class="com.hi.ms.gentest.actions.GenTestResearchTextBoxAction" text="MSGenTest">
+        <action id="textbox0" class="com.hi.ms.gentest.actions.GenTestResearchTextBoxAction" text="GenTest">
             <add-to-group group-id="ToolsMenu" anchor="first"></add-to-group>
         </action>
     </actions>

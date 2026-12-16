@@ -21,9 +21,6 @@ public class PromptCreator {
         String rsltStart;
         if(userDialog.equals("all"))
             rsltStart = "Only reply with Java unit test case for the Java Code above. Write the same package from original code into unit test and use that to include an import in the unit test case to the original code. Include imports from original code into the test class if needed.\n";
-//01.03       rsltStart = "Only create and print a Java unit test case for the Java Code above. Include an import in the unit test case to the original code and include imports from original code into the test class if needed. Write the same package from original code into unit test \n";
-//            rsltStart = "Only create and print a Java unit test case for the Java Code above\n";
-//            rsltStart = "Only create and print a Java unit test case for the following Java Code. Write the same package from original code into unit test \n";
         else if(userDialog.contains(",")){
             //TODO unknown dependency String methodNamesFromPsiFile = extractMethodNames(psiFile);
             List<String> methodNames = Arrays.asList(userDialog.split(",")).stream().filter(a -> currentFile.contains(a)).toList();
